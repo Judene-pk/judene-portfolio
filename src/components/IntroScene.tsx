@@ -1,29 +1,39 @@
+import "../styles/intro.css";
+
 export default function IntroScene() {
   return (
-    <section id="home" className="hero">
-      <div className="hero-content">
-        <p className="eyebrow">
-          Software Engineering 
+    <div className="intro">
+      <div className="vignette" aria-hidden="true" />
+
+      <div className="intro-frame" aria-hidden="true" />
+
+      <div className="intro-info">
+        <p className="hero-caption">
+          Software Engineering
+          <br />
+          Toronto, Canada
         </p>
 
         <h1>
-          Exploring <em>what's beyond the Code.</em>
+          Judene
+          <br />
+          <i>Brown.</i>
         </h1>
 
-        <p className="hero-description">
-          I'm Judene. I explore the intersection
-          of Science, Software Engineering principles and design 
-          to build meaningful digital experiences.
+        <p className="hero-tagline">
+          Beyond the code.
         </p>
-
-        <a className="primary-link" href="#projects">
-          Explore my work
-        </a>
       </div>
 
-      <div className="character-placeholder" aria-hidden="true">
-        <span>JB.</span>
-      </div>
-    </section>
+      <p className="intro-note">
+        Final-year student
+        <span>Programming &amp; Analysis</span>
+      </p>
+
+      <a className="scroll-cue" href="#journey">
+        <span className="mouse-line" aria-hidden="true" />
+        <span>Scroll to explore</span>
+      </a>
+    </div>
   );
 }

@@ -1,44 +1,40 @@
 import Header from "./components/Header";
 import IntroScene from "./components/IntroScene";
-import "./styles/global.css";
 
 export default function App() {
   return (
     <>
-      <a className="skip-link" href="#main-content">
-        Skip to main content
-      </a>
-
       <Header />
 
       <main id="main-content" tabIndex={-1}>
-<IntroScene />
-        <section id="about" className="content-section">
-          <h2>About me</h2>
-          <p>My story and approach to technology.</p>
+        <section id="home" aria-label="Introduction">
+          <IntroScene />
         </section>
 
-        <section id="experience" className="content-section">
-          <h2>Experience</h2>
-          <p>My professional journey.</p>
+        <section id="journey" aria-labelledby="journey-heading">
+          <h2 id="journey-heading">My Journey</h2>
         </section>
 
-        <section id="projects" className="content-section">
-          <h2>Selected projects</h2>
-          <p>Exploring technology through meaningful projects.</p>
+        <section id="work" aria-labelledby="work-heading">
+          <h2 id="work-heading">Selected Work</h2>
         </section>
 
-        <section id="contact" className="content-section">
-          <h2>Let's connect</h2>
-          <p>Open to meaningful opportunities and collaboration.</p>
+        <section id="toolkit" aria-labelledby="toolkit-heading">
+          <h2 id="toolkit-heading">My Technical Toolkit</h2>
+        </section>
+
+        <section id="education" aria-labelledby="education-heading">
+          <h2 id="education-heading">The Foundation</h2>
+        </section>
+
+        <section id="experiments" aria-labelledby="experiments-heading">
+          <h2 id="experiments-heading">Code &amp; Experiments</h2>
+        </section>
+
+        <section id="connect" aria-labelledby="connect-heading">
+          <h2 id="connect-heading">Let's Connect</h2>
         </section>
       </main>
-
-      <footer className="site-footer">
-        <p>
-          &copy; {new Date().getFullYear()} Judene Brown.
-        </p>
-      </footer>
     </>
   );
 }

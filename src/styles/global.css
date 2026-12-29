@@ -174,3 +174,11 @@ a:focus-visible {
     min-height: 300px;
   }
 }
+body {
+  background: #100e12;
+  color: #f8f5ef;
+}
+
+.content-section h2 {
+  color: #f8f5ef;
+}
