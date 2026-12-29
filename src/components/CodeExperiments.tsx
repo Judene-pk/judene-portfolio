@@ -5,7 +5,7 @@ import "../styles/experiments.css";
 export default function CodeExperiments() {
   const [openId, setOpenId] = useState<string | null>(null);
 
-  function toggleExperiment(id: string) {
+  function toggleRepositories(id: string) {
     setOpenId((currentId) =>
       currentId === id ? null : id
     );
@@ -17,101 +17,112 @@ export default function CodeExperiments() {
       className="section experiments"
       aria-labelledby="experiments-heading"
     >
-      <div className="experiments-kicker">
-        <span>Judene Brown</span>
-        <span>The Learning Lab</span>
-      </div>
-
       <div className="experiments-heading">
         <h2 id="experiments-heading">
           Code &amp; <i>Experiments.</i>
         </h2>
 
-        <p className="experiments-note">
-          Curiosity in practice.
-        </p>
       </div>
+      <div className="coursework-list">
+        {experiments.map((experiment) => {
+          const primaryRepository =
+            experiment.repositories[0];
 
-      <div className="experiment-list">
-        {experiments.map((experiment, index) => {
+          const additionalRepositories =
+            experiment.repositories.slice(1);
+
           const isOpen = openId === experiment.id;
-          const panelId = `repositories-${experiment.id}`;
+
+          const panelId = `additional-${experiment.id}`;
 
           return (
             <article
-              className="experiment-entry"
+              className="coursework-entry"
               key={experiment.id}
             >
-              <span
-                className="experiment-number"
-                aria-hidden="true"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <p className="coursework-category">
+                {experiment.category}
+              </p>
 
-              <div className="experiment-content">
-                <p className="experiment-category">
-                  {experiment.category}
-                </p>
+              <div className="coursework-content">
+                <h3 className="coursework-title">
+                  {primaryRepository ? (
+                    <a
+                      href={primaryRepository.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={
+                        `View ${experiment.title} on GitHub (opens in a new tab)`
+                      }
+                    >
+                      {experiment.title}
+                    </a>
+                  ) : (
+                    experiment.title
+                  )}
+                </h3>
 
-                <h3>{experiment.title}</h3>
-
-                <p className="experiment-description">
+                <p className="coursework-description">
                   {experiment.description}
                 </p>
 
-                <ul className="experiment-technologies">
-                  {experiment.technologies.map((technology) => (
-                    <li key={technology}>
-                      {technology}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="experiment-meta">
-                <span className="experiment-status">
-                  {experiment.status}
-                </span>
-
-                <button
-                  type="button"
-                  className="experiment-expand"
-                  onClick={() =>
-                    toggleExperiment(experiment.id)
-                  }
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  aria-label={
-                    `${isOpen ? "Hide" : "Show"} repositories for ${experiment.title}`
-                  }
-                >
-                  <span aria-hidden="true">
-                    {isOpen ? "−" : "+"}
-                  </span>
-                </button>
-
                 <ul
-                  id={panelId}
-                  className="experiment-repositories"
-                  hidden={!isOpen}
+                  className="coursework-technologies"
+                  aria-label="Technologies"
                 >
-                  {experiment.repositories.map((repository) => (
-                    <li key={repository.url}>
-                      <a
-                        href={repository.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={
-                          `${repository.label} on GitHub (opens in a new tab)`
-                        }
-                      >
-                        {repository.label}
-                        <span aria-hidden="true"> ↗</span>
-                      </a>
-                    </li>
-                  ))}
+                  {experiment.technologies.map(
+                    (technology) => (
+                      <li key={technology}>
+                        {technology}
+                      </li>
+                    )
+                  )}
                 </ul>
+
+                {additionalRepositories.length > 0 && (
+                  <>
+                    <button
+                      type="button"
+                      className="coursework-expand"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() =>
+                        toggleRepositories(experiment.id)
+                      }
+                    >
+                      <span aria-hidden="true">
+                        {isOpen ? "−" : "+"}
+                      </span>
+
+                      {isOpen
+                        ? "Hide additional repositories"
+                        : "Additional repositories"}
+                    </button>
+
+                    <ul
+                      id={panelId}
+                      className="coursework-repositories"
+                      hidden={!isOpen}
+                    >
+                      {additionalRepositories.map(
+                        (repository) => (
+                          <li key={repository.url}>
+                            <a
+                              href={repository.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={
+                                `${repository.label} (opens in a new tab)`
+                              }
+                            >
+                              {repository.label}
+                            </a>
+                          </li>
+                        )
+                      )}
+                    </ul>
+                  </>
+                )}
               </div>
             </article>
           );
@@ -124,8 +135,7 @@ export default function CodeExperiments() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        Explore my coursework
-        <span aria-hidden="true"> ↗</span>
+        Explore all coursework on GitHub
       </a>
     </section>
   );

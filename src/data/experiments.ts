@@ -133,30 +133,7 @@ export const experiments: readonly Experiment[] = [
       },
     ],
   },
-  {
-    id: "full-stack",
-    title: "Full-Stack Development Labs",
-    category: "Academic coursework",
-    description:
-      "Practical exercises exploring asynchronous programming, REST APIs, server-side development and frontend integration.",
-    technologies: ["JavaScript", "Node.js", "Express", "React"],
-    status: "Coursework",
-    repositories: [
-      {
-        label: "COMP3123 — Full-Stack Development",
-        url: coursework + "Comp3123",
-      },
-      {
-        label: "Lab Test 1",
-        url: coursework + "101503637_comp3123_labtest1",
-      },
-      {
-        label: "Lab Test 2",
-        url: coursework + "101503637_comp3123_labtest2",
-      },
-    ],
-  },
-  {
+   {
     id: "todo-list",
     title: "To-Do List",
     category: "Web development",
@@ -192,7 +169,11 @@ export const experiments: readonly Experiment[] = [
     category: "Academic coursework",
     description:
       "Exploring Python programming, data analysis and problem-solving through assignments and a term project.",
-    technologies: ["Python", "Jupyter Notebook", "Data Analysis"],
+    technologies: [
+      "Python",
+      "Jupyter Notebook",
+      "Data Analysis",
+    ],
     status: "Forked coursework",
     repositories: [
       {
@@ -208,20 +189,6 @@ export const experiments: readonly Experiment[] = [
         url: coursework + "COMP2152_Term_Project",
       },
     ],
-  },
-  {
-    id: "machine-learning",
-    title: "Machine Learning Exploration",
-    category: "Technical experiment",
-    description:
-      "Exploring classification models, data analysis and model evaluation through a heart disease dataset.",
-    technologies: [
-      "Python",
-      "Logistic Regression",
-      "Data Analysis",
-    ],
-    status: "Experiment",
-    repositories: [],
   },
   {
     id: "devops",
@@ -243,36 +210,6 @@ export const experiments: readonly Experiment[] = [
       {
         label: "DevOps Group Repository — Fork",
         url: coursework + "DevOps",
-      },
-    ],
-  },
-  {
-    id: "kubernetes",
-    title: "Kubernetes Exercise",
-    category: "DevOps coursework",
-    description:
-      "A practical introduction to container orchestration and Kubernetes tooling.",
-    technologies: ["Kubernetes", "DevOps"],
-    status: "Forked exercise",
-    repositories: [
-      {
-        label: "Kubernetes Exercise — Fork",
-        url: coursework + "DevOps_Kubernetes_exercise9",
-      },
-    ],
-  },
-  {
-    id: "backend-development",
-    title: "Backend Development",
-    category: "Academic coursework",
-    description:
-      "Exploring server-side JavaScript, Express applications and MongoDB integration.",
-    technologies: ["Node.js", "Express", "MongoDB", "Mongoose"],
-    status: "Forked exercise",
-    repositories: [
-      {
-        label: "Node.js, Express & Mongoose — Fork",
-        url: coursework + "nodejs_express_mongoose",
       },
     ],
   },

@@ -25,10 +25,6 @@ export default function Education() {
         <h2 id="education-heading">
           Education<i>.</i>
         </h2>
-
-        <p className="education-note">
-          Learning beyond the classroom.
-        </p>
       </div>
 
       <article className="education-entry">

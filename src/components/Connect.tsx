@@ -1,5 +1,18 @@
 import "../styles/connect.css";
 
+const socialLinks = [
+  {
+    label: "GitHub",
+    username: "Judene-pk",
+    url: "https://github.com/Judene-pk",
+  },
+  {
+    label: "LinkedIn",
+    username: "judeneb",
+    url: "https://www.linkedin.com/in/judeneb",
+  },
+] as const;
+
 export default function Connect() {
   return (
     <footer
@@ -7,53 +20,41 @@ export default function Connect() {
       className="connect"
       aria-labelledby="connect-heading"
     >
+      <h2
+        id="connect-heading"
+        className="connect-heading"
+      >
+        <span>Let's make</span>
+        <em>something.</em>
+      </h2>
+
       <div className="connect-content">
-        <p className="connect-kicker">
-          Beyond the code
-        </p>
-
-        <h2 id="connect-heading">
-          Let's <em>Connect.</em>
-        </h2>
-
         <p className="connect-description">
-          Open to meaningful conversations, new opportunities,
-          collaboration and learning from different perspectives.
+          If you'd like to connect, talk about
+          technology or explore an opportunity,
+          I'd love to hear from you.
         </p>
 
-        <div className="connect-links">
-          <a
-            href="https://www.linkedin.com/in/judeneb"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
+        <ul className="connect-links">
+          {socialLinks.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  `${link.label}: ${link.username} (opens in a new tab)`
+                }
+              >
+                <span>{link.label}</span>
 
-          <a
-            href="https://github.com/Judene-pk"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <p className="connect-signature">
-          Judene Brown
-        </p>
-      </div>
-
-      <div className="footer-bottom">
-        <p>
-          © {new Date().getFullYear()} Judene Brown.
-        </p>
-
-        <p>Designed & developed by Judene.</p>
-
-        <a href="#home">
-          Back to top <span aria-hidden="true">↑</span>
-        </a>
+                <span className="connect-username">
+                  {link.username}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

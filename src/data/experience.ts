@@ -22,7 +22,7 @@ export const experiences: readonly ExperienceGroup[] = [
     engagements: [
       {
         name: "The Tech Effect",
-        role: "Technical Lead",
+        role: "Technical Lead & Operations Lead",
         period: "Nov – Dec 2026",
         description:
           "I led our review of customer onboarding. We recommended a shorter survey and phased email verification so people could explore the product sooner.",
@@ -56,7 +56,7 @@ export const experiences: readonly ExperienceGroup[] = [
     period: "May – Jun 2026",
     role: "Web Editor & Communications Intern",
     description:
-      "I wrote newsletters, updated community resources on the website and made awareness videos. I also led a client call about a refugee hearing.",
+      "Managed digital content and website updates, developed newsletters and promotional materials, and contributed to community outreach initiatives. Collaborated with program managers to communicate essential resources, support public awareness campaigns and improve the accessibility of information.",
   },
   {
     id: "act-green",
@@ -64,6 +64,6 @@ export const experiences: readonly ExperienceGroup[] = [
     period: "Feb – Apr 2026",
     role: "WordPress Developer",
     description:
-      "I updated navigation and interactive elements in WordPress and Elementor and automated onboarding emails with MailPoet.",
+      "Improved website navigation, interactive components and content organization using WordPress and Elementor. Developed automated email onboarding workflows through MailPoet, focusing on usability, digital engagement and efficient communication.",
   },
 ];

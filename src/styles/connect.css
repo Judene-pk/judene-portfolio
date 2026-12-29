@@ -1,137 +1,130 @@
 .connect {
   position: relative;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 120px 6.5vw 30px;
-  color: var(--color-text);
+  width: 100%;
+  padding: clamp(64px, 8vw, 120px) 5vw;
+  background: transparent;
+  color: #fff5ed;
 }
+
+/* Editorial typography */
+
+.connect-heading {
+  margin: 0 0 60px;
+
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(3.5rem, 13.5vw, 10rem);
+  font-weight: 400;
+
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+
+  color: #fff5ed;
+}
+
+.connect-heading span,
+.connect-heading em {
+  display: block;
+}
+
+.connect-heading em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Two-column layout */
 
 .connect-content {
-  text-align: center;
-  padding: 60px 0 100px;
-}
-
-.connect-kicker {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: 24px;
-}
-
-.connect h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(64px, 10vw, 150px);
-  font-weight: 400;
-  letter-spacing: -0.065em;
-  line-height: 1;
-  margin: 0 0 30px;
-}
-
-.connect h2 em {
-  font-weight: 400;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(32px, 7vw, 100px);
 }
 
 .connect-description {
-  max-width: 520px;
-  margin: 0 auto;
-  font-size: 1rem;
-  line-height: 1.8;
-  color: var(--color-muted);
+  max-width: 440px;
+  margin: 0;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: clamp(1rem, 2.1vw, 1.375rem);
+  line-height: 1.75;
+
+  color: #eee5e7;
 }
 
+/* Social links */
+
 .connect-links {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 40px;
-  margin-top: 45px;
+  display: block;
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+.connect-links li {
+  border-bottom: 1px solid rgba(255, 245, 237, 0.22);
 }
 
 .connect-links a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--color-border);
-  font-family: var(--font-body);
-  font-size: 1rem;
+  justify-content: space-between;
+  gap: 24px;
+
+  min-height: 74px;
+  padding: 20px 0;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1.125rem;
+
+  color: #fff5ed;
   text-decoration: none;
-  transition:
-    color 250ms ease,
-    border-color 250ms ease;
+
+  transition: color 200ms ease;
 }
 
-.connect-links a span {
-  color: var(--color-accent);
-  transition: transform 250ms ease;
+.connect-username {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
 }
 
 .connect-links a:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+  color: #ffcdb0;
 }
 
-.connect-links a:hover span {
-  transform: translate(3px, -3px);
+.connect-links a:focus-visible {
+  outline: 2px solid #fff5ed;
+  outline-offset: 5px;
 }
 
-.connect-signature {
-  font-family: var(--font-signature);
-  font-size: clamp(3rem, 6vw, 6rem);
-  font-weight: 400;
-  color: var(--color-accent);
-  margin-top: 65px;
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding-top: 28px;
-  border-top: 1px solid var(--color-border);
-  font-size: 0.75rem;
-  color: var(--color-muted);
-}
-
-.footer-bottom a {
-  text-decoration: none;
-  transition: color 250ms ease;
-}
-
-.footer-bottom a:hover {
-  color: var(--color-accent);
-}
+/* Responsive layout */
 
 @media (max-width: 768px) {
   .connect {
-    padding-top: 70px;
+    padding: 64px 6vw;
+  }
+
+  .connect-heading {
+    margin-bottom: 36px;
+    font-size: clamp(3.25rem, 12vw, 6rem);
+    line-height: 1;
   }
 
   .connect-content {
-    padding: 40px 0 70px;
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
-  .connect h2 {
-    font-size: clamp(48px, 12vw, 90px);
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-    gap: 16px;
+  .connect-links a {
+    min-height: 64px;
+    font-size: 1rem;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .connect a,
-  .connect a span {
-    transition: none;
-  }
+/* Accessibility */
 
-  .connect-links a:hover span {
-    transform: none;
+@media (prefers-reduced-motion: reduce) {
+  .connect-links a {
+    transition: none;
   }
 }

@@ -164,3 +164,11 @@
     grid-template-columns: 1fr;
   }
 }
+#education {
+  min-height: 0;
+  padding-block: clamp(48px, 6vw, 96px);
+}
+
+#education .education-heading {
+  margin-bottom: 32px;
+}
