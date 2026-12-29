@@ -1,5 +1,14 @@
 import "../styles/education.css";
 
+const subjects = [
+  "Object-Oriented Programming",
+  "Data Structures & Algorithms",
+  "Database Management",
+  "Full-Stack Development",
+  "Mobile Application Development",
+  "DevOps",
+] as const;
+
 export default function Education() {
   return (
     <section
@@ -14,7 +23,7 @@ export default function Education() {
 
       <div className="education-heading">
         <h2 id="education-heading">
-          The <i>Foundation.</i>
+          Education<i>.</i>
         </h2>
 
         <p className="education-note">
@@ -37,24 +46,14 @@ export default function Education() {
             Ontario College Advanced Diploma
           </p>
 
-          <p className="education-description">
-            My academic journey has introduced me to
-            software development, database systems,
-            application architecture and the principles
-            behind building reliable digital solutions.
-          </p>
-
           <h5>Areas of study</h5>
 
           <ul className="education-subjects">
-            <li>Object-Oriented Programming</li>
-            <li>Data Structures &amp; Algorithms</li>
-            <li>Database Management</li>
-            <li>Full-Stack Development</li>
-            <li>Mobile Application Development</li>
-            <li>Microservices Architecture</li>
-            <li>DevOps</li>
-            <li>Software Engineering</li>
+            {subjects.map((subject) => (
+              <li key={subject}>
+                {subject}
+              </li>
+            ))}
           </ul>
         </div>
       </article>

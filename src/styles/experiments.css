@@ -197,3 +197,73 @@
     transition: none;
   }
 }
+/* Repository disclosure */
+
+.experiment-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: inherit;
+  font-family: inherit;
+  font-size: 1.75rem;
+  font-weight: 400;
+
+  cursor: pointer;
+
+  transition: opacity 200ms ease;
+}
+
+.experiment-expand:hover {
+  opacity: 0.75;
+}
+
+.experiment-expand:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Expanded repository links */
+
+.experiment-repositories {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.experiment-repositories[hidden] {
+  display: none;
+}
+
+.experiment-repositories a {
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.experiment-repositories a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.experiment-repositories a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experiment-expand {
+    transition: none;
+  }
+}

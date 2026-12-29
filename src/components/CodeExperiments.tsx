@@ -1,7 +1,16 @@
+import { useState } from "react";
 import { experiments } from "../data/experiments";
 import "../styles/experiments.css";
 
 export default function CodeExperiments() {
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  function toggleExperiment(id: string) {
+    setOpenId((currentId) =>
+      currentId === id ? null : id
+    );
+  }
+
   return (
     <section
       id="experiments"
@@ -23,73 +32,100 @@ export default function CodeExperiments() {
         </p>
       </div>
 
-      <p className="experiments-intro">
-        Not everything begins with a finished product.
-        This space documents my coursework, technical
-        experiments and the ideas I explore while
-        developing my understanding of technology.
-      </p>
-
       <div className="experiment-list">
-        {experiments.map((experiment, index) => (
-          <article
-            className="experiment-entry"
-            key={experiment.id}
-          >
-            <span
-              className="experiment-number"
-              aria-hidden="true"
+        {experiments.map((experiment, index) => {
+          const isOpen = openId === experiment.id;
+          const panelId = `repositories-${experiment.id}`;
+
+          return (
+            <article
+              className="experiment-entry"
+              key={experiment.id}
             >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-
-            <div className="experiment-content">
-              <p className="experiment-category">
-                {experiment.category}
-              </p>
-
-              <h3>{experiment.title}</h3>
-
-              <p className="experiment-description">
-                {experiment.description}
-              </p>
-
-              <ul className="experiment-technologies">
-                {experiment.technologies.map((technology) => (
-                  <li key={technology}>{technology}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="experiment-meta">
-              <span className="experiment-status">
-                {experiment.status}
+              <span
+                className="experiment-number"
+                aria-hidden="true"
+              >
+                {String(index + 1).padStart(2, "0")}
               </span>
 
-              {experiment.url && (
-                <a
-                  href={experiment.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <div className="experiment-content">
+                <p className="experiment-category">
+                  {experiment.category}
+                </p>
+
+                <h3>{experiment.title}</h3>
+
+                <p className="experiment-description">
+                  {experiment.description}
+                </p>
+
+                <ul className="experiment-technologies">
+                  {experiment.technologies.map((technology) => (
+                    <li key={technology}>
+                      {technology}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="experiment-meta">
+                <span className="experiment-status">
+                  {experiment.status}
+                </span>
+
+                <button
+                  type="button"
+                  className="experiment-expand"
+                  onClick={() =>
+                    toggleExperiment(experiment.id)
+                  }
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
                   aria-label={
-                    `View ${experiment.title} on GitHub (opens in a new tab)`
+                    `${isOpen ? "Hide" : "Show"} repositories for ${experiment.title}`
                   }
                 >
-                  View repository ↗
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
+                  <span aria-hidden="true">
+                    {isOpen ? "−" : "+"}
+                  </span>
+                </button>
+
+                <ul
+                  id={panelId}
+                  className="experiment-repositories"
+                  hidden={!isOpen}
+                >
+                  {experiment.repositories.map((repository) => (
+                    <li key={repository.url}>
+                      <a
+                        href={repository.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={
+                          `${repository.label} on GitHub (opens in a new tab)`
+                        }
+                      >
+                        {repository.label}
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       <a
         className="experiments-github"
-        href="https://github.com/Judene-pk"
+        href="https://github.com/judene-13?tab=repositories"
         target="_blank"
         rel="noopener noreferrer"
       >
-        Explore my GitHub <span aria-hidden="true">↗</span>
+        Explore my coursework
+        <span aria-hidden="true"> ↗</span>
       </a>
     </section>
   );

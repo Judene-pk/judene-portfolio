@@ -6,6 +6,7 @@ import ProjectGallery from "./components/ProjectGallery";
 import TechnicalToolkit from "./components/TechnicalToolkit";
 import Education from "./components/Education";
 import CodeExperiments from "./components/CodeExperiments";
+import Connect from "./components/Connect";
 
 export default function App() {
   return (
@@ -19,22 +20,13 @@ export default function App() {
         </section>
 
         <ExperienceTimeline />
-
         <ProjectGallery />
-
         <TechnicalToolkit />
-
         <Education />
-
         <CodeExperiments />
-
-        <section
-          id="connect"
-          aria-labelledby="connect-heading"
-        >
-          <h2 id="connect-heading">Let's Connect</h2>
-        </section>
       </main>
+
+      <Connect />
     </>
   );
 }
