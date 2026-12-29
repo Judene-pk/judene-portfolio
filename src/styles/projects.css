@@ -1,0 +1,397 @@
+.projects {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 72px 6.5vw 100px;
+
+  background: transparent;
+  color: #fffbfb;
+  text-shadow: 0 1px 6px #12061155;
+}
+
+/* Editorial section heading */
+
+.projects .section-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding-bottom: 19px;
+  border-bottom: 1px solid #ffffff38;
+
+  color: #e5dadd;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  line-height: 1.55;
+}
+
+.projects .section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 45px 0 44px;
+}
+
+.projects .section-heading h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(56px, 8vw, 132px);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.067em;
+
+  margin: 0;
+  padding-left: 0.06em;
+}
+
+.projects .section-heading h2 i {
+  font-weight: 400;
+
+  background-image: linear-gradient(
+    105deg,
+    #ffd4c9,
+    #ffb881
+  );
+
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.1em;
+  text-shadow: none;
+}
+
+.projects .section-heading p {
+  max-width: 310px;
+  line-height: 1.65;
+  color: #f6e4dc;
+  margin: 0 0 4px;
+}
+
+/* Horizontal gallery */
+
+.projects-viewport {
+  position: relative;
+}
+
+.project-strip {
+  display: grid;
+  grid-auto-columns: calc((100% - 54px) / 4);
+  grid-auto-flow: column;
+  gap: 18px;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  padding: 6px 0;
+}
+
+.project-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.project {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+/* Project card buttons */
+
+.sample {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sample:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Original artwork containers */
+
+.projects .art {
+  display: block;
+  position: relative;
+  isolation: isolate;
+
+  aspect-ratio: 0.75;
+  overflow: hidden;
+  border-radius: 20px;
+
+  transition: transform 0.3s;
+}
+
+.projects .art::before,
+.projects .weave {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  transition: scale 0.45s;
+}
+
+/* Tone & Tie */
+
+.tone .art {
+  background: #a8d6f5;
+}
+
+.tone .art::before {
+  background: #a8d6f5;
+}
+
+.projects .weave {
+  inset: 6% 0 auto;
+  height: 80%;
+
+  background:
+    url("/images/projects/tone.webp")
+    center 40.55% / 100% auto no-repeat;
+
+  mask-image: linear-gradient(
+    transparent,
+    #000 2%,
+    #000 97%,
+    transparent
+  );
+}
+
+/* Akiko Nexus */
+
+.akiko .art {
+  background: #161e08;
+  overflow: visible;
+}
+
+.akiko .art::before {
+  background:
+    url("/images/projects/akiko.webp")
+    center top / 100% auto no-repeat;
+
+  border-radius: 20px;
+}
+
+/* Restaurant Guide */
+
+.food .art::before {
+  background: #525d35;
+}
+
+.projects .guide {
+  position: absolute;
+  inset: 0 10% 18%;
+
+  background:
+    url("/images/projects/food.webp")
+    center 25.6% / 100% auto no-repeat;
+}
+
+/* CampusSpace */
+
+.campus .art::before {
+  background:
+    url("/images/projects/campus.webp")
+    center / cover no-repeat;
+}
+
+/* Interactive action labels */
+
+.projects .try {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  white-space: nowrap;
+
+  background: #fffaf5;
+  color: #121215;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+
+  padding: 17px 22px;
+  border-radius: 40px;
+
+  box-shadow: 0 5px 25px #0003;
+  text-shadow: none;
+
+  transition: background 0.2s;
+}
+
+.tone .try {
+  background: #a81136;
+  color: white;
+}
+
+.akiko .try {
+  background: #e4ff94;
+  bottom: 0;
+  transform: translate(-50%, 27%);
+  padding: 14px 19px;
+}
+
+.food .try {
+  background: #fffef8;
+  color: #444e2e;
+  bottom: 4%;
+}
+
+.campus .try {
+  background: #ffb169;
+  color: #17110a;
+}
+
+.sample:active .art {
+  transform: scale(0.965);
+}
+
+/* Project captions */
+
+.project .caption {
+  display: block;
+  padding: 26px 0 4px;
+}
+
+.project .caption strong {
+  display: block;
+
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.35vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.project .caption small {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #e5dadd;
+}
+
+/* Navigation arrows */
+
+.project-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.project-position {
+  color: #e5dadd;
+  font-size: 12px;
+}
+
+.control-pair {
+  display: flex;
+  gap: 7px;
+}
+
+.control-pair button {
+  width: 44px;
+  height: 44px;
+
+  background: none;
+  color: #fffaf5;
+  border: 1px solid #ffffff38;
+
+  font: 30px / 1 Georgia, serif;
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+.control-pair button:hover {
+  background: #ffac73;
+  color: #151118;
+}
+
+.project-feedback {
+  margin-top: 20px;
+  color: #ffc2a3;
+  font-size: 14px;
+}
+
+/* Hover-capable devices */
+
+@media (hover: hover) {
+  .sample:hover .art::before {
+    scale: 1.055;
+  }
+
+  .sample:hover .weave {
+    scale: 1.01;
+  }
+
+  .sample:hover .try {
+    background: #ffac73;
+    color: black;
+  }
+
+  .sample.akiko:hover .art::before,
+  .sample.campus:hover .art::before {
+    scale: 1;
+  }
+}
+
+/* Responsive gallery */
+
+@media (max-width: 1200px) {
+  .project-strip {
+    grid-auto-columns: 35%;
+  }
+}
+
+@media (max-width: 900px) {
+  .project-strip {
+    grid-auto-columns: 46%;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects {
+    padding: 62px 6vw 66px;
+  }
+
+  .projects .section-heading {
+    display: block;
+    margin: 35px 0;
+  }
+
+  .projects .section-heading h2 {
+    font-size: clamp(48px, 11vw, 76px);
+    margin-bottom: 20px;
+  }
+
+  .projects .section-heading p {
+    font-size: 15px;
+    max-width: 90%;
+  }
+
+  .project-strip {
+    grid-auto-columns: min(86%, 340px);
+    gap: 15px;
+  }
+
+  .project .caption strong {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects *,
+  .projects *::before {
+    transition: none;
+  }
+}

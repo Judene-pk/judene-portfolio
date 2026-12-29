@@ -1,3 +1,4 @@
+import ProjectGallery from "./components/ProjectGallery";
 import Header from "./components/Header";
 import IntroScene from "./components/IntroScene";
 
@@ -14,12 +15,8 @@ export default function App() {
         <section id="journey" aria-labelledby="journey-heading">
           <h2 id="journey-heading">My Journey</h2>
         </section>
-
-        <section id="work" aria-labelledby="work-heading">
-          <h2 id="work-heading">Selected Work</h2>
-        </section>
-
-        <section id="toolkit" aria-labelledby="toolkit-heading">
+        <ProjectGallery />
+          <section id="toolkit" aria-labelledby="toolkit-heading">
           <h2 id="toolkit-heading">My Technical Toolkit</h2>
         </section>
 
