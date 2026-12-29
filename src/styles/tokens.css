@@ -62,4 +62,9 @@
   --transition-normal: 250ms;
   --transition-slow: 500ms;
   --ease-standard: ease-in-out;
+
+  --font-heading: "Bodoni Moda", Georgia, serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-accent: "Merienda", cursive;
+  --font-signature: "Style Script", cursive;
 }

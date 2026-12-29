@@ -1,0 +1,55 @@
+body {
+  isolation: isolate;
+}
+
+.matte {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  background: #100e12;
+}
+
+.matte::before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+
+  background:
+    radial-gradient(
+      ellipse 33% 38% at 105% 76%,
+      #ff873e 0%,
+      #e6612b99 34%,
+      transparent 92%
+    ),
+    radial-gradient(
+      ellipse 57% 56% at 99% 53%,
+      #cb194f 0%,
+      #92163fb3 44%,
+      transparent 96%
+    ),
+    radial-gradient(
+      ellipse 37% 34% at 0% 29%,
+      #e2503299,
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 54% 58% at 6% 9%,
+      #ac164b,
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 62% 31% at 35% 103%,
+      #781a3bb0,
+      transparent 94%
+    );
+
+  filter: blur(4vmin);
+}
+
+@media (max-width: 800px) {
+  .matte::before {
+    inset: -4%;
+  }
+}

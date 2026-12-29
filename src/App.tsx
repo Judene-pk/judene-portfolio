@@ -1,12 +1,16 @@
-import ProjectGallery from "./components/ProjectGallery";
 import Header from "./components/Header";
+import MatteBackground from "./components/MatteBackground";
 import IntroScene from "./components/IntroScene";
+import ExperienceTimeline from "./components/ExperienceTimeline";
+import ProjectGallery from "./components/ProjectGallery";
 import TechnicalToolkit from "./components/TechnicalToolkit";
 import Education from "./components/Education";
+import CodeExperiments from "./components/CodeExperiments";
 
 export default function App() {
   return (
     <>
+      <MatteBackground />
       <Header />
 
       <main id="main-content" tabIndex={-1}>
@@ -14,20 +18,20 @@ export default function App() {
           <IntroScene />
         </section>
 
-        <section id="journey" aria-labelledby="journey-heading">
-          <h2 id="journey-heading">My Journey</h2>
-        </section>
+        <ExperienceTimeline />
+
         <ProjectGallery />
-          
+
         <TechnicalToolkit />
 
-       <Education />
+        <Education />
 
-        <section id="experiments" aria-labelledby="experiments-heading">
-          <h2 id="experiments-heading">Code &amp; Experiments</h2>
-        </section>
+        <CodeExperiments />
 
-        <section id="connect" aria-labelledby="connect-heading">
+        <section
+          id="connect"
+          aria-labelledby="connect-heading"
+        >
           <h2 id="connect-heading">Let's Connect</h2>
         </section>
       </main>

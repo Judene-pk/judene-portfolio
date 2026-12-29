@@ -1,0 +1,199 @@
+.experiments {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 100px 6.5vw 120px;
+  background: transparent;
+  color: #f8f5ef;
+}
+
+.experiments-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #ffffff38;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e5dadd;
+}
+
+.experiments-heading {
+  margin: 48px 0 24px;
+}
+
+.experiments-heading h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 8vw, 120px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+
+.experiments-heading h2 i {
+  font-weight: 400;
+  color: #ffc2a3;
+}
+
+/* Style Script */
+
+.experiments-note {
+  font-family: var(--font-signature);
+  font-size: clamp(30px, 4vw, 56px);
+  color: #ffc2a3;
+  margin-top: 18px;
+}
+
+.experiments-intro {
+  max-width: 650px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #eee7e6;
+}
+
+.experiment-list {
+  margin-top: 65px;
+}
+
+/* Editorial experiment rows */
+
+.experiment-entry {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr) 160px;
+  align-items: start;
+  gap: 28px;
+
+  padding: 36px 12px;
+  border-top: 1px solid #ffffff30;
+
+  transition: background 250ms ease;
+}
+
+.experiment-entry:last-child {
+  border-bottom: 1px solid #ffffff30;
+}
+
+.experiment-number {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #ffac73;
+  padding-top: 6px;
+}
+
+.experiment-category {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffac73;
+}
+
+.experiment-content h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 10px 0 14px;
+}
+
+.experiment-description {
+  max-width: 650px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #eee7e6;
+}
+
+.experiment-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+}
+
+.experiment-technologies li {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #ffc2a3;
+}
+
+.experiment-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+  padding-top: 6px;
+}
+
+.experiment-status {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #e5dadd;
+}
+
+.experiment-meta a {
+  font-size: 13px;
+  color: #ffc2a3;
+  text-decoration: none;
+}
+
+.experiment-meta a:hover {
+  text-decoration: underline;
+}
+
+/* Merienda */
+
+.experiments-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+
+  margin-top: 45px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ffac73;
+
+  font-family: var(--font-accent);
+  font-size: 16px;
+  color: #f8f5ef;
+  text-decoration: none;
+}
+
+.experiments-github:hover {
+  color: #ffac73;
+}
+
+@media (hover: hover) {
+  .experiment-entry:hover {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@media (max-width: 800px) {
+  .experiments {
+    padding: 65px 6vw 80px;
+  }
+
+  .experiment-entry {
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 15px;
+    padding: 28px 0;
+  }
+
+  .experiment-meta {
+    grid-column: 2;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experiment-entry {
+    transition: none;
+  }
+}

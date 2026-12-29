@@ -1,0 +1,165 @@
+.experience {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 100px 6.5vw 120px;
+  color: #f8f5ef;
+}
+
+.experience .section-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+
+.experience .section-heading h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(64px, 9vw, 140px);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.experience .section-heading h2 i {
+  color: #e8a477;
+}
+
+.experience .bio {
+  max-width: 520px;
+  font-size: clamp(14px, 1.3vw, 18px);
+  line-height: 1.85;
+  color: #e1d5db;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(232, 164, 119, 0.45);
+}
+
+.milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 80px;
+}
+
+.milestone.right .milestone-content {
+  grid-column: 2;
+}
+
+.milestone.left .milestone-content {
+  grid-column: 1;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 11px;
+  height: 11px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #e8a477;
+  box-shadow: 0 0 18px rgba(232, 164, 119, 0.5);
+}
+
+.milestone-content {
+  padding: clamp(24px, 3vw, 42px);
+  border: 1px solid rgba(248, 245, 239, 0.15);
+  border-radius: 18px;
+  background: rgba(20, 14, 22, 0.45);
+  backdrop-filter: blur(16px);
+}
+
+.milestone-content .date {
+  display: block;
+  color: #e8a477;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.milestone-content h3 {
+  margin: 12px 0;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.milestone-content .org {
+  margin-bottom: 16px;
+  font-weight: 500;
+  color: #e8a477;
+}
+
+.milestone-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #ded2da;
+}
+
+.client-engagement {
+  padding: 24px 0;
+  border-top: 1px solid rgba(248, 245, 239, 0.13);
+}
+
+.client-engagement:last-child {
+  padding-bottom: 0;
+}
+
+.client-engagement h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.client-engagement .role {
+  margin: 8px 0 12px;
+  font-size: 13px;
+  color: #e8a477;
+}
+
+@media (max-width: 800px) {
+  .experience {
+    padding: 80px 6vw;
+  }
+
+  .experience .section-heading {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 50px;
+  }
+
+  .experience .section-heading h2 {
+    font-size: clamp(48px, 11vw, 80px);
+  }
+
+  .timeline::before {
+    left: 8px;
+  }
+
+  .milestone {
+    display: block;
+    padding-left: 32px;
+  }
+
+  .timeline-dot {
+    left: 8px;
+  }
+}
