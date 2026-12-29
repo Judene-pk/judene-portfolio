@@ -2,6 +2,7 @@ import ProjectGallery from "./components/ProjectGallery";
 import Header from "./components/Header";
 import IntroScene from "./components/IntroScene";
 import TechnicalToolkit from "./components/TechnicalToolkit";
+import Education from "./components/Education";
 
 export default function App() {
   return (
@@ -20,9 +21,7 @@ export default function App() {
           
         <TechnicalToolkit />
 
-        <section id="education" aria-labelledby="education-heading">
-          <h2 id="education-heading">The Foundation</h2>
-        </section>
+       <Education />
 
         <section id="experiments" aria-labelledby="experiments-heading">
           <h2 id="experiments-heading">Code &amp; Experiments</h2>
