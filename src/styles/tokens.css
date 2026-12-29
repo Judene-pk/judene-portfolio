@@ -1,0 +1,65 @@
+:root {
+  /* Brand colours */
+  --color-plum: #58344f;
+  --color-navy: #17243a;
+  --color-cognac: #a66a42;
+  --color-warm-white: #f8f8f5;
+
+  /* Semantic colours */
+  --color-background: var(--color-warm-white);
+  --color-surface: #ffffff;
+  --color-text: #171816;
+  --color-muted: #6a6c68;
+  --color-border: #d8dad4;
+  --color-accent: var(--color-plum);
+  --color-focus: var(--color-plum);
+
+  /* Font families */
+  --font-heading: "Bodoni Moda", Georgia, serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-accent: "Merienda", cursive;
+  --font-signature: "Style Script", cursive;
+
+  /* Font sizes */
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-large: 1.25rem;
+
+  --text-heading: clamp(2.5rem, 5vw, 5rem);
+  --text-display: clamp(3.5rem, 9vw, 9rem);
+  --text-signature: clamp(2rem, 4vw, 4rem);
+
+  /* Font weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Line heights */
+  --line-height-body: 1.65;
+  --line-height-heading: 1.1;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Layout */
+  --container-width: 1440px;
+  --page-padding: clamp(1.25rem, 4.2vw, 5rem);
+  --header-height: 78px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+
+  /* Animation */
+  --transition-fast: 150ms;
+  --transition-normal: 250ms;
+  --transition-slow: 500ms;
+  --ease-standard: ease-in-out;
+}

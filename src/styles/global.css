@@ -1,3 +1,5 @@
+@import "./typography.css";
+@import "./tokens.css";
 :root {
   --color-plum: #512d46;
   --color-navy: #141c30;
