@@ -1,0 +1,161 @@
+.toolkit {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 100px 6.5vw 120px;
+  color: #f8f5ef;
+  background: transparent;
+}
+
+.toolkit .section-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #ffffff38;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e5dadd;
+}
+
+.toolkit-heading {
+  position: relative;
+  margin: 48px 0 24px;
+}
+
+.toolkit-heading h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 8vw, 120px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+
+.toolkit-heading h2 i {
+  color: #ffc2a3;
+  font-weight: 400;
+}
+
+/* Style Script — handwritten accent */
+
+.toolkit-note {
+  font-family: var(--font-signature);
+  font-size: clamp(30px, 4vw, 56px);
+  color: #ffc2a3;
+  margin-top: 18px;
+}
+
+.toolkit-description {
+  max-width: 620px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  color: #eee7e6;
+}
+
+.toolkit-groups {
+  margin-top: 65px;
+}
+
+/* Editorial skill rows */
+
+.toolkit-group {
+  display: grid;
+  grid-template-columns: 55px 1fr 1.5fr;
+  align-items: center;
+  gap: 24px;
+
+  padding: 34px 12px;
+  border-top: 1px solid #ffffff30;
+
+  transition:
+    background 250ms ease,
+    padding 250ms ease;
+}
+
+.toolkit-group:last-child {
+  border-bottom: 1px solid #ffffff30;
+}
+
+.toolkit-number {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #ffac73;
+}
+
+/* Merienda — category headings */
+
+.toolkit-group h3 {
+  font-family: var(--font-accent);
+  font-size: clamp(16px, 1.8vw, 24px);
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-list li {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #eee7e6;
+  transition: color 200ms ease;
+}
+
+@media (hover: hover) {
+  .toolkit-group:hover {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    padding-inline: 22px;
+  }
+
+  .toolkit-group:hover h3 {
+    color: #ffc2a3;
+  }
+
+  .skill-list li:hover {
+    color: #ffac73;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 800px) {
+  .toolkit {
+    padding: 65px 6vw 80px;
+  }
+
+  .toolkit-group {
+    grid-template-columns: 30px 1fr;
+    gap: 14px;
+    padding: 26px 0;
+  }
+
+  .skill-list {
+    grid-column: 2;
+    gap: 12px 18px;
+  }
+
+  .skill-list li {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-group,
+  .skill-list li {
+    transition: none;
+  }
+}

@@ -1,6 +1,7 @@
 import ProjectGallery from "./components/ProjectGallery";
 import Header from "./components/Header";
 import IntroScene from "./components/IntroScene";
+import TechnicalToolkit from "./components/TechnicalToolkit";
 
 export default function App() {
   return (
@@ -16,9 +17,8 @@ export default function App() {
           <h2 id="journey-heading">My Journey</h2>
         </section>
         <ProjectGallery />
-          <section id="toolkit" aria-labelledby="toolkit-heading">
-          <h2 id="toolkit-heading">My Technical Toolkit</h2>
-        </section>
+          
+        <TechnicalToolkit />
 
         <section id="education" aria-labelledby="education-heading">
           <h2 id="education-heading">The Foundation</h2>
