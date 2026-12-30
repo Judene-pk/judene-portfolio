@@ -2,12 +2,21 @@ import { useRef, useState } from "react";
 import { projects } from "../data/projects";
 import "../styles/projects.css";
 
+function getProjectStep(strip: HTMLDivElement): number {
+  const card = strip.querySelector(".project");
+
+  if (!card) return 0;
+
+  const gap =
+    parseFloat(getComputedStyle(strip).columnGap) || 0;
+
+  return card.getBoundingClientRect().width + gap;
+}
+
 export default function ProjectGallery() {
   const stripRef = useRef<HTMLDivElement>(null);
 
-  const [position, setPosition] = useState(
-    "Explore the collection"
-  );
+  const [position, setPosition] = useState(0);
 
   const [activeProject, setActiveProject] =
     useState<string | null>(null);
@@ -17,22 +26,17 @@ export default function ProjectGallery() {
 
     if (!strip) return;
 
-    const card = strip.querySelector(".project");
+    const distance = getProjectStep(strip);
 
-    if (!card) return;
+    if (distance <= 0) return;
 
-    const gap = parseFloat(
-      getComputedStyle(strip).columnGap
-    ) || 0;
-
-    const distance =
-      card.getBoundingClientRect().width + gap;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     strip.scrollBy({
       left: direction * distance,
-      behavior: window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
+      behavior: prefersReducedMotion
         ? "instant"
         : "smooth",
     });
@@ -43,27 +47,19 @@ export default function ProjectGallery() {
 
     if (!strip) return;
 
-    const card = strip.querySelector(".project");
+    const distance = getProjectStep(strip);
 
-    if (!card) return;
+    if (distance <= 0) return;
 
-    const gap = parseFloat(
-      getComputedStyle(strip).columnGap
-    ) || 0;
-
-    const distance =
-      card.getBoundingClientRect().width + gap;
-
-    const index = Math.min(
-      projects.length - 1,
-      Math.round(strip.scrollLeft / distance)
+    const index = Math.max(
+      0,
+      Math.min(
+        projects.length - 1,
+        Math.round(strip.scrollLeft / distance)
+      )
     );
 
-    setPosition(
-      `${String(index + 1).padStart(2, "0")} / ${
-        String(projects.length).padStart(2, "0")
-      }`
-    );
+    setPosition(index);
   }
 
   return (
@@ -72,19 +68,10 @@ export default function ProjectGallery() {
       className="section projects"
       aria-labelledby="projects-heading"
     >
-      <div className="section-kicker">
-        <span>Judene Brown</span>
-        <span>Selected work</span>
-      </div>
-
       <div className="section-heading">
         <h2 id="projects-heading">
           Selected <i>projects.</i>
         </h2>
-
-        <p>
-          Explore a demo or read how each project works.
-        </p>
       </div>
 
       <div className="projects-viewport">
@@ -104,9 +91,6 @@ export default function ProjectGallery() {
               <button
                 type="button"
                 className={`sample ${project.id}`}
-                aria-label={
-                  `${project.name} — ${project.action}`
-                }
                 onClick={() =>
                   setActiveProject(project.name)
                 }
@@ -127,6 +111,7 @@ export default function ProjectGallery() {
 
                 <span className="caption">
                   <strong>{project.name}</strong>
+
                   <small>{project.category}</small>
                 </span>
               </button>
@@ -139,7 +124,9 @@ export default function ProjectGallery() {
             className="project-position"
             aria-live="polite"
           >
-            {position}
+            {String(position + 1).padStart(2, "0")}
+            {" / "}
+            {String(projects.length).padStart(2, "0")}
           </span>
 
           <div className="control-pair">

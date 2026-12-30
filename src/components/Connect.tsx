@@ -11,6 +11,11 @@ const socialLinks = [
     username: "judeneb",
     url: "https://www.linkedin.com/in/judeneb",
   },
+  {
+    label: "YouTube",
+    username: "@Simply_Jud",
+    url: "https://www.youtube.com/@Simply_Jud",
+  },
 ] as const;
 
 export default function Connect() {
@@ -42,9 +47,6 @@ export default function Connect() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={
-                  `${link.label}: ${link.username} (opens in a new tab)`
-                }
               >
                 <span>{link.label}</span>
 

@@ -7,6 +7,7 @@ import TechnicalToolkit from "./components/TechnicalToolkit";
 import Education from "./components/Education";
 import CodeExperiments from "./components/CodeExperiments";
 import Connect from "./components/Connect";
+import "./styles/responsive.css";
 
 export default function App() {
   return (
