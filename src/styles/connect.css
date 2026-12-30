@@ -1,0 +1,130 @@
+.connect {
+  position: relative;
+  width: 100%;
+  padding: clamp(64px, 8vw, 120px) 5vw;
+  background: transparent;
+  color: #fff5ed;
+}
+
+/* Editorial typography */
+
+.connect-heading {
+  margin: 0 0 60px;
+
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(3.5rem, 13.5vw, 10rem);
+  font-weight: 400;
+
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+
+  color: #fff5ed;
+}
+
+.connect-heading span,
+.connect-heading em {
+  display: block;
+}
+
+.connect-heading em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Two-column layout */
+
+.connect-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(32px, 7vw, 100px);
+}
+
+.connect-description {
+  max-width: 440px;
+  margin: 0;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: clamp(1rem, 2.1vw, 1.375rem);
+  line-height: 1.75;
+
+  color: #eee5e7;
+}
+
+/* Social links */
+
+.connect-links {
+  display: block;
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+.connect-links li {
+  border-bottom: 1px solid rgba(255, 245, 237, 0.22);
+}
+
+.connect-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  min-height: 74px;
+  padding: 20px 0;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1.125rem;
+
+  color: #fff5ed;
+  text-decoration: none;
+
+  transition: color 200ms ease;
+}
+
+.connect-username {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.connect-links a:hover {
+  color: #ffcdb0;
+}
+
+.connect-links a:focus-visible {
+  outline: 2px solid #fff5ed;
+  outline-offset: 5px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .connect {
+    padding: 64px 6vw;
+  }
+
+  .connect-heading {
+    margin-bottom: 36px;
+    font-size: clamp(3.25rem, 12vw, 6rem);
+    line-height: 1;
+  }
+
+  .connect-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .connect-links a {
+    min-height: 64px;
+    font-size: 1rem;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .connect-links a {
+    transition: none;
+  }
+}

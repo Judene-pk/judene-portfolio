@@ -1,199 +1,247 @@
-.experiments {
-  position: relative;
+/* ==============================
+   Code & Experiments
+   ============================== */
+
+#experiments {
+  box-sizing: border-box;
+  width: 100%;
   max-width: 1600px;
-  margin: 0 auto;
-  padding: 100px 6.5vw 120px;
-  background: transparent;
-  color: #f8f5ef;
+  min-height: 0;
+
+  margin-inline: auto;
+
+  padding: clamp(48px, 6vw, 96px)
+    clamp(24px, 5vw, 80px);
+
+  color: #fff5ed;
 }
 
-.experiments-kicker {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 19px;
-  border-bottom: 1px solid #ffffff38;
-
-  font-family: var(--font-body);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #e5dadd;
-}
+/* Section heading */
 
 .experiments-heading {
-  margin: 48px 0 24px;
+  display: block;
+  margin: 0 0 36px;
 }
 
 .experiments-heading h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(48px, 8vw, 120px);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
   margin: 0;
+
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+
+  color: #fff5ed;
 }
 
 .experiments-heading h2 i {
   font-weight: 400;
-  color: #ffc2a3;
+  font-style: italic;
+  color: #efbc9f;
 }
 
-/* Style Script */
+/* Coursework directory */
 
-.experiments-note {
-  font-family: var(--font-signature);
-  font-size: clamp(30px, 4vw, 56px);
-  color: #ffc2a3;
-  margin-top: 18px;
+.coursework-list {
+  width: 100%;
+  margin: 0 0 28px;
+
+  border-top: 1px solid rgba(255, 245, 237, 0.22);
 }
 
-.experiments-intro {
-  max-width: 650px;
-  font-size: 16px;
-  line-height: 1.75;
-  color: #eee7e6;
-}
-
-.experiment-list {
-  margin-top: 65px;
-}
-
-/* Editorial experiment rows */
-
-.experiment-entry {
+.coursework-entry {
   display: grid;
-  grid-template-columns: 45px minmax(0, 1fr) 160px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
   align-items: start;
-  gap: 28px;
+  gap: clamp(24px, 4vw, 60px);
 
-  padding: 36px 12px;
-  border-top: 1px solid #ffffff30;
+  padding: 24px 0;
 
-  transition: background 250ms ease;
+  border-bottom: 1px solid rgba(255, 245, 237, 0.22);
 }
 
-.experiment-entry:last-child {
-  border-bottom: 1px solid #ffffff30;
-}
+/* Category */
 
-.experiment-number {
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: #ffac73;
-  padding-top: 6px;
-}
+.coursework-category {
+  margin: 5px 0 0;
 
-.experiment-category {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ffac73;
-}
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.6;
 
-.experiment-content h3 {
-  font-family: var(--font-heading);
-  font-size: clamp(28px, 3.5vw, 48px);
-  font-weight: 400;
-  line-height: 1.15;
-  margin: 10px 0 14px;
-}
-
-.experiment-description {
-  max-width: 650px;
-  font-size: 15px;
-  line-height: 1.75;
-  color: #eee7e6;
-}
-
-.experiment-technologies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  list-style: none;
-  padding: 0;
-  margin: 22px 0 0;
-}
-
-.experiment-technologies li {
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: #ffc2a3;
-}
-
-.experiment-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 18px;
-  padding-top: 6px;
-}
-
-.experiment-status {
-  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #e5dadd;
+
+  color: #efbc9f;
 }
 
-.experiment-meta a {
-  font-size: 13px;
-  color: #ffc2a3;
-  text-decoration: none;
+/* Project title */
+
+.coursework-title {
+  margin: 0 0 10px;
+
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.25;
+
+  color: #fff5ed;
 }
 
-.experiment-meta a:hover {
+.coursework-title a {
+  color: inherit;
+
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #efbc9f;
+  text-underline-offset: 5px;
+
+  transition: color 200ms ease;
+}
+
+.coursework-title a:hover {
+  color: #ffd0b2;
+}
+
+/* Description */
+
+.coursework-description {
+  max-width: 720px;
+  margin: 0;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+
+  color: #eee5e7;
+}
+
+/* Technologies */
+
+.coursework-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+
+  margin: 14px 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.coursework-technologies li {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #efbc9f;
+}
+
+/* Repository disclosure */
+
+.coursework-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 0;
+
+  border: none;
+  background: transparent;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #efbc9f;
+
+  cursor: pointer;
+}
+
+.coursework-expand span {
+  font-size: 1.2rem;
+}
+
+.coursework-expand:hover {
   text-decoration: underline;
 }
 
-/* Merienda */
+/* Additional repository links */
+
+.coursework-repositories {
+  display: grid;
+  gap: 10px;
+
+  margin: 8px 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.coursework-repositories[hidden] {
+  display: none;
+}
+
+.coursework-repositories a {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+
+  color: #fff5ed;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* GitHub profile link */
 
 .experiments-github {
-  display: inline-flex;
-  align-items: center;
-  gap: 20px;
+  display: inline-block;
 
-  margin-top: 45px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #ffac73;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.9rem;
 
-  font-family: var(--font-accent);
-  font-size: 16px;
-  color: #f8f5ef;
-  text-decoration: none;
+  color: #efbc9f;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
-.experiments-github:hover {
-  color: #ffac73;
+/* Keyboard accessibility */
+
+.coursework-title a:focus-visible,
+.coursework-expand:focus-visible,
+.coursework-repositories a:focus-visible,
+.experiments-github:focus-visible {
+  outline: 2px solid #fff5ed;
+  outline-offset: 5px;
 }
 
-@media (hover: hover) {
-  .experiment-entry:hover {
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(12px);
+/* Mobile layout */
+
+@media (max-width: 768px) {
+  #experiments {
+    padding: 48px 24px;
+  }
+
+  .experiments-heading {
+    margin-bottom: 28px;
+  }
+
+  .coursework-entry {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 22px 0;
+  }
+
+  .coursework-category {
+    margin: 0;
   }
 }
 
-@media (max-width: 800px) {
-  .experiments {
-    padding: 65px 6vw 80px;
-  }
-
-  .experiment-entry {
-    grid-template-columns: 25px minmax(0, 1fr);
-    gap: 15px;
-    padding: 28px 0;
-  }
-
-  .experiment-meta {
-    grid-column: 2;
-    align-items: flex-start;
-    gap: 12px;
-  }
-}
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .experiment-entry {
+  .coursework-title a {
     transition: none;
   }
 }

@@ -16,10 +16,8 @@ export default function ExperienceTimeline() {
         <p className="bio">
           I'm Judene, naturally curious about how the
           world works and what drives human behaviour.
-          My interests span science, psychology, design
-          and technology. Through software engineering,
-          I explore how these different perspectives
-          can come together to solve real-world problems
+          I explore different perspectives can come 
+          together to solve real-world problems
           and create meaningful digital experiences.
         </p>
       </div>

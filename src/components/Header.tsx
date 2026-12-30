@@ -11,6 +11,7 @@ export default function Header() {
     setIsMenuOpen(false);
   }
 
+  // Close the mobile menu using Escape.
   useEffect(() => {
     if (!isMenuOpen) return;
 
@@ -28,6 +29,33 @@ export default function Header() {
     };
   }, [isMenuOpen]);
 
+  // Reset mobile navigation when switching to desktop.
+  useEffect(() => {
+    const mobileViewport = window.matchMedia(
+      "(max-width: 900px)"
+    );
+
+    function handleViewportChange(
+      event: MediaQueryListEvent
+    ) {
+      if (!event.matches) {
+        setIsMenuOpen(false);
+      }
+    }
+
+    mobileViewport.addEventListener(
+      "change",
+      handleViewportChange
+    );
+
+    return () => {
+      mobileViewport.removeEventListener(
+        "change",
+        handleViewportChange
+      );
+    };
+  }, []);
+
   return (
     <header className="site-header">
       <a className="skip-link" href="#main-content">
@@ -38,7 +66,7 @@ export default function Header() {
         <a
           className="brand"
           href="#home"
-          aria-label="Judene Brown — Home"
+          aria-label="JB. — Judene Brown, Home"  
           onClick={closeMenu}
         >
           JB<span>.</span>
@@ -50,7 +78,9 @@ export default function Header() {
           type="button"
           aria-expanded={isMenuOpen}
           aria-controls="primary-navigation"
-          onClick={() => setIsMenuOpen((previous) => !previous)}
+          onClick={() =>
+            setIsMenuOpen((previous) => !previous)
+          }
         >
           {isMenuOpen ? "Close" : "Menu"}
         </button>
