@@ -5,9 +5,9 @@ export default defineConfig({
 
   fullyParallel: true,
 
-  forbidOnly: !!process.env.CI,
+  forbidOnly: true,
 
-  workers: process.env.CI ? 1 : undefined,
+  workers: 1,
 
   retries: 0,
 
