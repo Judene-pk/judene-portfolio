@@ -16,6 +16,14 @@
 
 .hero-character-poster {
   display: block;
+  /* The saved poster includes transparent canvas margins. Size by
+     stage height rather than by the total width of those margins. */
+  width: auto;
+  max-width: none;
+  height: 100%;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
   object-fit: contain;
   object-position: center;
   opacity: 1;

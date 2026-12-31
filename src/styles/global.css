@@ -49,21 +49,6 @@ a:focus-visible {
   top: 16px;
 }
 
-.site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding: 24px 6%;
-}
-
-.brand {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--color-plum);
-}
-
 .nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -181,4 +166,15 @@ body {
 
 .content-section h2 {
   color: #f8f5ef;
+}
+
+/* Consistent anchor clearance below the compact fixed navigation. */
+#work, #journey, #toolkit, #education, #experiments, #connect {
+  scroll-margin-top: var(--header-height);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #ffc2a3;
+  outline-offset: 4px;
 }

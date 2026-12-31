@@ -3,62 +3,75 @@ import { navigationItems } from "../data/navigation";
 import "../styles/header.css";
 
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
-  function closeMenu() {
-    setIsMenuOpen(false);
+  function close() {
+    setOpen(false);
   }
 
-  // Close the mobile menu using Escape.
   useEffect(() => {
-    if (!isMenuOpen) return;
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setIsMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isMenuOpen]);
-
-  // Reset mobile navigation when switching to desktop.
-  useEffect(() => {
-    const mobileViewport = window.matchMedia(
+    const mobile = window.matchMedia(
       "(max-width: 900px)"
     );
 
-    function handleViewportChange(
-      event: MediaQueryListEvent
-    ) {
-      if (!event.matches) {
-        setIsMenuOpen(false);
-      }
+    function update() {
+      setScrolled(window.scrollY > 12);
     }
 
-    mobileViewport.addEventListener(
-      "change",
-      handleViewportChange
-    );
+    update();
+
+    window.addEventListener("scroll", update, {
+      passive: true,
+    });
+
+    mobile.addEventListener("change", close);
 
     return () => {
-      mobileViewport.removeEventListener(
+      window.removeEventListener(
+        "scroll",
+        update
+      );
+
+      mobile.removeEventListener(
         "change",
-        handleViewportChange
+        close
       );
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        close();
+        button.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", escape);
+
+    return () => {
+      document.removeEventListener(
+        "keydown",
+        escape
+      );
+    };
+  }, [open]);
+
   return (
-    <header className="site-header">
-      <a className="skip-link" href="#main-content">
+    <header
+      className="site-header"
+      data-glass={scrolled || open}
+    >
+      <a
+        href="#main-content"
+        className="skip-link"
+        onClick={close}
+      >
         Skip to main content
       </a>
 
@@ -66,44 +79,48 @@ export default function Header() {
         <a
           className="brand"
           href="#home"
-          aria-label="JB. — Judene Brown, Home"  
-          onClick={closeMenu}
+          aria-label="JB. — Judene Brown, Home"
+          onClick={close}
         >
           JB<span>.</span>
         </a>
 
         <button
-          ref={menuButtonRef}
-          className="menu-toggle"
+          ref={button}
           type="button"
-          aria-expanded={isMenuOpen}
+          className="menu-toggle"
           aria-controls="primary-navigation"
+          aria-expanded={open}
           onClick={() =>
-            setIsMenuOpen((previous) => !previous)
+            setOpen((value) => !value)
           }
         >
-          {isMenuOpen ? "Close" : "Menu"}
+          {open ? "Close" : "Menu"}
         </button>
 
         <nav
           id="primary-navigation"
-          className={`primary-navigation ${
-            isMenuOpen ? "is-open" : ""
-          }`}
           aria-label="Primary navigation"
+          className={
+            open
+              ? "primary-navigation is-open"
+              : "primary-navigation"
+          }
         >
           <ul className="navigation-list">
-            {navigationItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  className="navigation-link"
-                  href={item.href}
-                  onClick={closeMenu}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {navigationItems.map(
+              ({ label, href }) => (
+                <li key={href}>
+                  <a
+                    className="navigation-link"
+                    href={href}
+                    onClick={close}
+                  >
+                    {label}
+                  </a>
+                </li>
+              )
+            )}
           </ul>
         </nav>
       </div>

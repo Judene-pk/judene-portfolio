@@ -1,7 +1,9 @@
 .connect {
   position: relative;
   width: 100%;
-  padding: clamp(64px, 8vw, 120px) 5vw;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: var(--section-padding) var(--content-gutter);
   background: transparent;
   color: #fff5ed;
 }
@@ -9,7 +11,7 @@
 /* Editorial typography */
 
 .connect-heading {
-  margin: 0 0 60px;
+  margin: 0 0 var(--heading-gap);
 
   font-family: "Bodoni Moda", Georgia, serif;
   font-size: clamp(3.5rem, 13.5vw, 10rem);
@@ -37,7 +39,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
-  gap: clamp(32px, 7vw, 100px);
+  gap: clamp(24px, 5vw, 72px);
 }
 
 .connect-description {
@@ -71,8 +73,8 @@
   justify-content: space-between;
   gap: 24px;
 
-  min-height: 74px;
-  padding: 20px 0;
+  min-height: 56px;
+  padding: 14px 0;
 
   font-family: "Inter", Arial, sans-serif;
   font-size: 1.125rem;
@@ -101,11 +103,11 @@
 
 @media (max-width: 768px) {
   .connect {
-    padding: 64px 6vw;
+    padding: var(--section-padding) var(--content-gutter);
   }
 
   .connect-heading {
-    margin-bottom: 36px;
+    margin-bottom: var(--heading-gap);
     font-size: clamp(3.25rem, 12vw, 6rem);
     line-height: 1;
   }
@@ -116,7 +118,7 @@
   }
 
   .connect-links a {
-    min-height: 64px;
+    min-height: 52px;
     font-size: 1rem;
   }
 }

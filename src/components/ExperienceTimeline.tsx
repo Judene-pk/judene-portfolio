@@ -4,7 +4,7 @@ import "../styles/experience.css";
 export default function ExperienceTimeline() {
   return (
     <section
-      id="journey"
+      id="journey-content"
       className="section experience"
       aria-labelledby="experience-heading"
     >
@@ -16,7 +16,7 @@ export default function ExperienceTimeline() {
         <p className="bio">
           I'm Judene, naturally curious about how the
           world works and what drives human behaviour.
-          I explore different perspectives can come 
+          I explore how different perspectives can come
           together to solve real-world problems
           and create meaningful digital experiences.
         </p>

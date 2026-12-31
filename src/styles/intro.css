@@ -262,6 +262,8 @@
     top: 85px;
     bottom: 38%;
     width: 90%;
+    /* Blend the half-body model into the hero above the mobile caption. */
+    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 92%);
   }
 
   .intro-character .hero-character {
@@ -298,25 +300,18 @@
     animation: none;
   }
 }
-/* Scroll-driven homepage transition */
 
-@media (min-width: 769px)
-  and (prefers-reduced-motion: no-preference) {
 
-  #home.home-scroll-stage {
-    position: relative;
-
-    height: calc(max(100svh, 620px) + 65svh);
-
-    margin-bottom: -65svh;
+/* Short landscape phones and laptop windows: keep the hero readable,
+   allow ordinary vertical scrolling rather than compressing the portrait. */
+@media (max-height: 639px) {
+  .intro {
+    height: max(620px, 100svh);
   }
-
-  #home.home-scroll-stage > .intro {
-    position: sticky;
-    top: 0;
-
-    clip-path: inset(
-      0 0 var(--hero-reveal, 0px) 0
-    );
+  .intro-info, .intro-note {
+    bottom: 76px;
+  }
+  .scroll-cue {
+    bottom: 18px;
   }
 }

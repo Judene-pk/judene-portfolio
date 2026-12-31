@@ -1,17 +1,6 @@
 /* Additional mobile layout refinements */
 
 @media (max-width: 768px) {
-  #work,
-  #journey,
-  #toolkit,
-  #education,
-  #experiments,
-  #connect {
-    box-sizing: border-box;
-    max-width: 100%;
-    padding-inline: clamp(16px, 5vw, 32px);
-  }
-
   .coursework-content {
     min-width: 0;
   }

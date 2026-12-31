@@ -1,0 +1,55 @@
+.intro > .intro-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.intro-foreground .scroll-cue {
+  pointer-events: auto;
+}
+
+/* Desktop paper-gripping interaction */
+
+@media (min-width: 901px) and (min-height: 640px)
+  and (prefers-reduced-motion: no-preference) {
+
+  #home.home-scroll-stage.is-paper-active.is-grip-occlusion {
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  #home.is-paper-active.is-grip-occlusion > .intro {
+    background: transparent;
+    clip-path: none;
+  }
+
+  #home.is-paper-active.is-grip-occlusion > .intro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background: radial-gradient(
+      ellipse at 55% 35%,
+      #58344f,
+      #17243a 85%
+    );
+  }
+
+  #home.is-paper-active.is-grip-occlusion > .intro::before,
+  #home.is-paper-active.is-grip-occlusion > .intro::after,
+  #home.is-paper-active.is-grip-occlusion .intro-foreground {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% var(--hero-cut-right, 100%),
+      0 var(--hero-cut-left, 100%)
+    );
+  }
+
+  #home.is-paper-active.is-grip-occlusion .intro-character {
+    mask-image: none;
+  }
+}

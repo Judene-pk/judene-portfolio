@@ -2,7 +2,7 @@
   position: relative;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 100px 6.5vw 120px;
+  padding: var(--section-padding) var(--content-gutter);
   background: transparent;
   color: #f8f5ef;
 }
@@ -11,7 +11,7 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 19px;
+  padding-bottom: var(--kicker-padding);
   border-bottom: 1px solid #ffffff38;
 
   font-family: var(--font-body);
@@ -22,7 +22,7 @@
 }
 
 .education-heading {
-  margin: 48px 0 65px;
+  margin: var(--heading-gap) 0 var(--heading-gap);
 }
 
 .education-heading h2 {
@@ -58,7 +58,7 @@
   border-top: 1px solid #ffffff38;
   border-bottom: 1px solid #ffffff38;
 
-  padding: 42px 0;
+  padding: 26px 0;
 }
 
 .education-period {
@@ -146,7 +146,7 @@
 
 @media (max-width: 800px) {
   .education {
-    padding: 65px 6vw 80px;
+    padding: var(--section-padding) var(--content-gutter);
   }
 
   .education-entry {
@@ -155,7 +155,7 @@
   }
 
   .education-heading {
-    margin-bottom: 40px;
+    margin-bottom: var(--heading-gap);
   }
 }
 
@@ -166,9 +166,9 @@
 }
 #education {
   min-height: 0;
-  padding-block: clamp(48px, 6vw, 96px);
+  padding-block: var(--section-padding);
 }
 
 #education .education-heading {
-  margin-bottom: 32px;
+  margin-bottom: var(--heading-gap);
 }
