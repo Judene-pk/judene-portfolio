@@ -1,3 +1,9 @@
+## Live Website
+
+[Beyond the Code — View Portfolio](https://judene-portfolio.vercel.app/)
+
+The portfolio is deployed on Vercel, with GitHub integration,
+automated quality checks and HTTPS.
 # Beyond the Code · Judene Brown
 
 Beyond the Code is my personal portfolio and an opportunity to bring together things I enjoy: technology, design, creativity and understanding how people interact with digital experiences.
@@ -244,7 +250,7 @@ The [accessibility tests](tests/e2e/accessibility.spec.ts) use Playwright and ax
 
 ## Security, privacy and Canadian accessibility considerations
 
-I wanted to understand my responsibilities as a developer in Canada, not simply add an accessibility badge to my portfolio. I considered Ontario's Accessibility for Ontarians with Disabilities Act (AODA), the Accessible Canada Act and WCAG guidance. Their legal applicability depends on the organization and circumstances; this personal project does not claim statutory compliance. WCAG 2.2 AA is my engineering target, not a certification.
+I considered Ontario's Accessibility for Ontarians with Disabilities Act (AODA), the Accessible Canada Act and WCAG guidance. Their legal applicability depends on the organization and circumstances; this personal project does not claim statutory compliance. WCAG 2.2 AA is my engineering target, not a certification.
 
 The portfolio is intended as a client-side informational site without a custom login, payment system or contact form. This limits unnecessary data collection and reduces complexity. Public browser assets are inherently retrievable, so the original model, source photographs and private development materials should remain private. A copyright notice cannot prevent copying.
 
@@ -281,6 +287,39 @@ What I enjoyed about this project was seeing how things I had encountered in com
 It also reminded me that creating something is not just about getting the code to work. It is about understanding why I made a decision, being willing to change it when it does not work and considering the person experiencing the result. That is what *Beyond the Code* means to me.
 
 [Judene Brown on GitHub](https://github.com/Judene-pk)
+## Production Performance Audit
+
+Following the initial production deployment, I evaluated the
+portfolio using Google PageSpeed Insights to understand how
+the application performs under simulated browsing conditions.
+
+### Lighthouse Results — Mobile
+
+| Category | Score |
+|---|---:|
+| Performance | 70/100 |
+| Accessibility | 100/100 |
+| Best Practices | 100/100 |
+| SEO | 100/100 |
+
+### Performance Metrics
+
+| Metric | Mobile | Desktop |
+|---|---:|---:|
+| First Contentful Paint | 0.9 s | 0.3 s |
+| Largest Contentful Paint | 1.9 s | 0.6 s |
+| Cumulative Layout Shift | 0.004 | 0.006 |
+| Total Blocking Time | 4,360 ms | 25,350 ms |
+
+Although the initial loading speed and visual stability were
+strong, the audit identified main-thread blocking as an area
+for further investigation.
+
+My next performance objective is to improve rendering efficiency
+while preserving the interactive 3D experience.
+
+These results represent a point-in-time simulated audit rather
+than guaranteed performance across every device.
 
 ## Ownership and development resources
 
