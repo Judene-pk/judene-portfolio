@@ -31,15 +31,8 @@ export default function TechnicalToolkit() {
       </p>
 
       <div className="toolkit-groups">
-        {skillGroups.map((group, index) => (
+        {skillGroups.map((group) => (
           <div className="toolkit-group" key={group.id}>
-            <span
-              className="toolkit-number"
-              aria-hidden="true"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-
             <h3>{group.title}</h3>
 
             <ul className="skill-list">

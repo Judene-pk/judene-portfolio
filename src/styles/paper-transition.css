@@ -1,0 +1,70 @@
+/* Normal document flow is the default, including the static poster. */
+.journey-anchor {
+  position: relative;
+  scroll-margin-top: var(--header-height);
+}
+
+.journey-paper {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Keep the total document height unchanged when the model becomes ready.
+   At the end of the travel the journey anchor meets the fixed navigation. */
+@media (min-width: 901px) and (min-height: 640px)
+  and (prefers-reduced-motion: no-preference) {
+  #home.home-scroll-stage {
+    --hero-height: max(100svh, 620px);
+    --paper-travel: calc(var(--hero-height) - var(--header-height));
+    position: relative;
+    height: calc(var(--hero-height) + var(--paper-travel));
+    margin-bottom: calc(-1 * var(--paper-travel));
+  }
+
+  #home.home-scroll-stage > .intro {
+    position: sticky;
+    top: 0;
+  }
+
+  #home.is-paper-complete > .intro {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #home.is-paper-active .scroll-cue,
+  #home.is-paper-complete .scroll-cue {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .journey-anchor {
+    z-index: 10;
+  }
+
+  .journey-paper.is-pulling {
+    transform: translateY(var(--paper-offset, 0px));
+    clip-path: polygon(
+      0 var(--paper-cut-left, 0px),
+      100% var(--paper-cut-right, 0px),
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .journey-paper.is-pulling > .experience {
+    transform: translateY(var(--paper-clearance, 0px));
+  }
+
+  /* Only the unsupported-renderer fallback needs a separate opaque layer.
+     With depth occlusion the hero background is clipped to the paper edge,
+     so the original fixed matte backdrop continues through Experience. */
+  #home.is-paper-active:not(.is-grip-occlusion) + .journey-anchor
+    .journey-paper.is-pulling {
+    background: #151217;
+  }
+
+  /* The lifted page must not be interactable until the hero hands off. */
+  #home.is-paper-active + .journey-anchor .journey-paper {
+    pointer-events: none;
+  }
+}

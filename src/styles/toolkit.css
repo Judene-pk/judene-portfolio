@@ -2,7 +2,7 @@
   position: relative;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 100px 6.5vw 120px;
+  padding: var(--section-padding) var(--content-gutter);
   color: #f8f5ef;
   background: transparent;
 }
@@ -11,7 +11,7 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 19px;
+  padding-bottom: var(--kicker-padding);
   border-bottom: 1px solid #ffffff38;
 
   font-family: var(--font-body);
@@ -23,7 +23,7 @@
 
 .toolkit-heading {
   position: relative;
-  margin: 48px 0 24px;
+  margin: var(--heading-gap) 0 18px;
 }
 
 .toolkit-heading h2 {
@@ -46,7 +46,7 @@
   font-family: var(--font-signature);
   font-size: clamp(30px, 4vw, 56px);
   color: #ffc2a3;
-  margin-top: 18px;
+  margin: 12px 0 0;
 }
 
 .toolkit-description {
@@ -58,18 +58,18 @@
 }
 
 .toolkit-groups {
-  margin-top: 65px;
+  margin-top: 30px;
 }
 
 /* Editorial skill rows */
 
 .toolkit-group {
   display: grid;
-  grid-template-columns: 55px 1fr 1.5fr;
+  grid-template-columns: 1fr 1.5fr;
   align-items: center;
   gap: 24px;
 
-  padding: 34px 12px;
+  padding: 23px 12px;
   border-top: 1px solid #ffffff30;
 
   transition:
@@ -79,12 +79,6 @@
 
 .toolkit-group:last-child {
   border-bottom: 1px solid #ffffff30;
-}
-
-.toolkit-number {
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: #ffac73;
 }
 
 /* Merienda — category headings */
@@ -134,17 +128,17 @@
 
 @media (max-width: 800px) {
   .toolkit {
-    padding: 65px 6vw 80px;
+    padding: var(--section-padding) var(--content-gutter);
   }
 
   .toolkit-group {
-    grid-template-columns: 30px 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-    padding: 26px 0;
+    padding: 19px 0;
   }
 
   .skill-list {
-    grid-column: 2;
+    grid-column: 1;
     gap: 12px 18px;
   }
 
