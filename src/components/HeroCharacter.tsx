@@ -63,10 +63,14 @@ function CharacterDisplay({
     setStatus("failed");
   }, []);
 
-  const isReady = modelUrl !== null && status === "ready";
+  const isReady =
+    modelUrl !== null && status === "ready";
 
   return (
-    <div className="hero-character" aria-hidden="true">
+    <div
+      className="hero-character"
+      aria-hidden="true"
+    >
       <img
         className={`hero-character-poster ${
           isReady ? "is-hidden" : ""
@@ -105,9 +109,9 @@ interface HeroCharacterProps {
 export default function HeroCharacter({
   posterSrc = "/images/judene-poster.webp",
 }: HeroCharacterProps) {
-  const [modelUrl, setModelUrl] = useState<string | null>(
-    null
-  );
+  const [modelUrl, setModelUrl] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
@@ -123,35 +127,32 @@ export default function HeroCharacter({
     function scheduleModel() {
       window.clearTimeout(timer);
 
-      if (
-        document.readyState !== "complete" &&
-        !reducedMotion.matches
-      ) {
+      // Respect the user's motion preferences.
+      if (reducedMotion.matches) {
+        timer = window.setTimeout(() => {
+          setModelUrl(null);
+        }, 0);
+
         return;
       }
 
-      timer = window.setTimeout(
-        () => {
-          if (reducedMotion.matches) {
-            setModelUrl(null);
-            return;
-          }
-
-          setModelUrl(
-            mobile.matches
-              ? "/models/judene-mobile.glb"
-              : "/models/judene-desktop.glb"
-          );
-        },
-        reducedMotion.matches ? 0 : 250
-      );
+      // Start loading shortly after the component mounts,
+      // without waiting for every page resource to finish.
+      timer = window.setTimeout(() => {
+        setModelUrl(
+          mobile.matches
+            ? "/models/judene-mobile.glb"
+            : "/models/judene-desktop.glb"
+        );
+      }, 250);
     }
 
     scheduleModel();
 
-    window.addEventListener("load", scheduleModel);
-
-    mobile.addEventListener("change", scheduleModel);
+    mobile.addEventListener(
+      "change",
+      scheduleModel
+    );
 
     reducedMotion.addEventListener(
       "change",
@@ -161,9 +162,10 @@ export default function HeroCharacter({
     return () => {
       window.clearTimeout(timer);
 
-      window.removeEventListener("load", scheduleModel);
-
-      mobile.removeEventListener("change", scheduleModel);
+      mobile.removeEventListener(
+        "change",
+        scheduleModel
+      );
 
       reducedMotion.removeEventListener(
         "change",
