@@ -5,6 +5,12 @@ export default defineConfig({
 
   fullyParallel: true,
 
+  forbidOnly: !!process.env.CI,
+
+  workers: process.env.CI ? 1 : undefined,
+
+  retries: 0,
+
   reporter: [
     ["list"],
     ["html", { open: "never" }],
@@ -19,11 +25,15 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+      },
     },
     {
       name: "mobile",
-      use: { ...devices["Pixel 7"] },
+      use: {
+        ...devices["Pixel 7"],
+      },
     },
   ],
 
@@ -34,6 +44,7 @@ export default defineConfig({
     url: "http://127.0.0.1:4173",
 
     reuseExistingServer: false,
+
     timeout: 120_000,
   },
 });
