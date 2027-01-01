@@ -152,7 +152,6 @@
 
 .hero-tagline {
   margin-top: 16px;
-
   font-family: var(--font-accent);
   font-size: clamp(0.9rem, 1.5vw, 1.2rem);
   font-weight: 400;
@@ -258,16 +257,42 @@
     inset: 77px 5vw 22px;
   }
 
+  /* Improved character positioning */
+
   .intro > .intro-character {
-    top: 85px;
-    bottom: 38%;
-    width: 90%;
-    /* Blend the half-body model into the hero above the mobile caption. */
-    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 92%);
+    top: 76px;
+    bottom: 16%;
+    width: 100%;
+
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 48%,
+      transparent 86%
+    );
+
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 48%,
+      transparent 86%
+    );
   }
 
   .intro-character .hero-character {
-    transform: translateY(6%) scale(1.08);
+    transform: scale(1.12);
+  }
+
+  /* Improved torso blending */
+
+  .vignette {
+    background: linear-gradient(
+      to bottom,
+      transparent 42%,
+      #10091255 60%,
+      #100912c9 82%,
+      #100912 100%
+    );
   }
 
   .intro-info {
@@ -289,7 +314,7 @@
   }
 
   .scroll-cue {
-    bottom: 3vh;
+    bottom: 3svh;
   }
 }
 
@@ -301,16 +326,18 @@
   }
 }
 
+/* Short landscape phones and laptop windows */
 
-/* Short landscape phones and laptop windows: keep the hero readable,
-   allow ordinary vertical scrolling rather than compressing the portrait. */
 @media (max-height: 639px) {
   .intro {
     height: max(620px, 100svh);
   }
-  .intro-info, .intro-note {
+
+  .intro-info,
+  .intro-note {
     bottom: 76px;
   }
+
   .scroll-cue {
     bottom: 18px;
   }
