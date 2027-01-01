@@ -76,8 +76,6 @@ export default function CharacterCanvas({
   onReady,
   onUnavailable,
 }: CharacterCanvasProps) {
-  const isMobile = modelUrl.includes("mobile");
-
   return (
     <Canvas
       orthographic
@@ -87,11 +85,11 @@ export default function CharacterCanvas({
         near: 0.1,
         far: 100,
       }}
-      dpr={isMobile ? 1 : [1.5, 2]}
+      dpr={[1.5, 2]}
       frameloop="demand"
       gl={{
         alpha: true,
-        antialias: !isMobile,
+        antialias: true,
       }}
     >
       <hemisphereLight
